@@ -1,11 +1,10 @@
 import mongoose from "mongoose";
-
-const mongoURI =
-  "mongodb+srv://GoFood:Gofood123@cluster0.dmxadqg.mongodb.net/gofoodmern";
+import dotenv from "dotenv"
+dotenv.config()
 
 const mongoDB = async () => {
   try {
-    await mongoose.connect(mongoURI);
+    await mongoose.connect(process.env.MONGO_URI);
     console.log("MongoDB connected");
 
     const fetched_data = mongoose.connection.db.collection("food_items");
